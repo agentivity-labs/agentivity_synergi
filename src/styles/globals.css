@@ -338,3 +338,30 @@ a.sm-sol:hover { color: var(--ink); text-decoration: underline; text-underline-o
 @media (prefers-reduced-motion: reduce) {
   .card:hover, .btn:hover { transform: none; }
 }
+
+/* ── Apps ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+.app-promo { position: relative; width: 100%; overflow: hidden; background: var(--navy); }
+.app-promo video, .app-promo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.app-promo-empty { width: 100%; height: 100%; background: var(--mist); }
+.app-promo-badge { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: rgba(10, 18, 34, .72); color: #fff; font-size: 12px; }
+.app-card .app-promo { aspect-ratio: 3 / 2 !important; }
+.app-stage { max-width: 1040px; margin-bottom: clamp(20px, 2.4vw, 28px); border-radius: 24px; overflow: hidden; background: var(--navy); box-shadow: 0 30px 60px -40px rgba(16, 26, 46, .55); }
+/* A tall promo (9:16) or a large cover stays within the screen: shown whole, on navy. */
+.app-stage .app-promo { max-height: 72vh; }
+.app-stage .app-promo video, .app-stage .app-promo img { object-fit: contain; }
+.app-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: clamp(36px, 4vw, 56px); }
+.app-shots { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+.app-shots li { flex: none; width: clamp(150px, 20vw, 210px); scroll-snap-align: start; }
+.app-shots img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--mist); }
+.app-share { display: flex; flex-direction: column; margin-top: 8px; }
+.app-share li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+.app-share li:first-child { border-top: 0; }
+.app-share-what { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.app-share-what span { color: var(--ink-3); font-size: 14px; }
+.app-detail .detail-main { display: flex; flex-direction: column; gap: clamp(32px, 3.5vw, 48px); }
+
+/* The two sections of Synergi: Templates and VibeApps. */
+.section-switch { display: inline-flex; gap: 4px; padding: 4px; margin-block: 24px 8px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.section-switch a { padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.section-switch a:hover { color: var(--ink); }
+.section-switch a[aria-current="page"] { background: var(--navy); color: #fff; }

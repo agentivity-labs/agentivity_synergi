@@ -1,5 +1,6 @@
 import { getTemplates } from '@/data/registry'
 import Catalogue from '@/components/Catalogue'
+import SectionSwitch from '@/components/SectionSwitch'
 import { TRIAL_NOTE, WEBSITE_URL } from '@/lib/site'
 
 const STEPS = [
@@ -15,6 +16,9 @@ export default async function HomePage() {
 
   return (
     <>
+      <div className="wrap">
+        <SectionSwitch current="templates" />
+      </div>
       <section className="wrap hero">
         <p className="eyebrow">Synergi · Templates for Agentivity</p>
         <h1>Ready-made AI Solutions. <em className="mark">Import one, make it yours.</em></h1>

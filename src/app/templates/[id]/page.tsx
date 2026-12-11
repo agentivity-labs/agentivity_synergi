@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getTemplate, getTemplates } from '@/data/registry'
+import { getAppsBuiltOn } from '@/data/apps'
 import TemplateCover from '@/components/TemplateCover'
 import TemplateGraph from '@/components/TemplateGraph'
 import { SITE_URL, WEBSITE_URL } from '@/lib/site'
@@ -48,6 +49,8 @@ export default async function TemplatePage({ params }: Props) {
   if (!template) notFound()
 
   const requirements = describeRequirements(template.requires)
+  // The VibeApps built on it: a link to each (a VibeApp is not a Template; its page is under /vibeapps). None when the list cannot be read.
+  const builtOn = await getAppsBuiltOn(template.id).catch(() => [])
   const { author } = template
   const structuredData = {
     '@context': 'https://schema.org',
@@ -146,6 +149,17 @@ export default async function TemplatePage({ params }: Props) {
             <p className="side-how"><strong>How to use it.</strong> In the Studio: Templates &gt; Import from file. Everything in the Template is created as your own copy.</p>
             <p className="side-meta">One file · {formatBytes(template.sizeBytes)}</p>
           </div>
+
+          {builtOn.length > 0 && (
+            <div className="side-card">
+              <h2 className="side-title">{builtOn.length === 1 ? 'A VibeApp built on it' : 'VibeApps built on it'}</h2>
+              <ul className="side-list">
+                {builtOn.map((app) => (
+                  <li key={app.id}><Link className="text-link" href={`/vibeapps/${app.id}`}>{app.name}</Link>{app.tagline ? ` · ${app.tagline}` : ''}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="side-card">
             <h2 className="side-title">What you need</h2>
