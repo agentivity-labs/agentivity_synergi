@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
+import StoreBar from '@/components/StoreBar'
+import { getTemplates } from '@/data/registry'
+import { getApps } from '@/data/apps'
 import { SITE_URL } from '@/lib/site'
 import '@/styles/globals.css'
 
@@ -17,7 +20,17 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// The counts of the two sections, for the store bar; a section the marketplace could not give is shown without one.
+async function sectionCounts() {
+  const [templates, apps] = await Promise.allSettled([getTemplates(), getApps()])
+  return {
+    templates: templates.status === 'fulfilled' ? templates.value.length : undefined,
+    vibeapps: apps.status === 'fulfilled' ? apps.value.length : undefined,
+  }
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const counts = await sectionCounts()
   return (
     <html lang="en">
       <head>
@@ -28,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteHeader />
+        <StoreBar counts={counts} />
         <main id="main">{children}</main>
         <SiteFooter />
         {/* The <agentivity-graph> web component. Its icon font must stay in the same folder as the script. */}

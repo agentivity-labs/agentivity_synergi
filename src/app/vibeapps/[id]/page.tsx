@@ -74,33 +74,38 @@ export default async function AppPage({ params }: Props) {
   const coverExtension = media.cover?.imageUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/)?.[1] ?? 'png'
 
   return (
-    <article className="wrap detail app-detail">
+    <article className="app-detail">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
 
-      <Link href="/vibeapps" className="back-link">All VibeApps</Link>
+      {/* The showroom: the App's promo card large, in its own format, on a dark stage, with what to do next. */}
+      <section className="app-show">
+        <div className="wrap wrap--wide">
+          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/vibeapps">VibeApps</Link><span aria-hidden="true">/</span><span>{app.name}</span></nav>
+          <header className="app-show-head">
+            <div className="app-show-title">
+              <p className="detail-kicker">
+                <span className="pill pill--yellow">VibeApp</span>
+                <span>{sdkLabel(app.sdk)} · {app.codeLicense} · By {author.name}</span>
+              </p>
+              <h1>{app.name}</h1>
+              {app.tagline && <p className="detail-lead">{app.tagline}</p>}
+            </div>
+            <div className="app-actions">
+              {app.template && (
+                <Link className="btn btn--yellow" href={`/templates/${app.template.id}`}>Use the Template</Link>
+              )}
+              <a className="btn btn--white" href={links.code} target="_blank" rel="noopener noreferrer">See the code</a>
+              <a className="btn btn--ghost" href={links.page} {...(isOwnSite(links.page) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>See the page</a>
+              {links.demo && <a className="btn btn--ghost" href={links.demo} target="_blank" rel="noopener noreferrer">Try the demo</a>}
+            </div>
+          </header>
+          <div className="app-stage">
+            <AppPromo promo={promo} cover={media.cover} name={app.name} mode="page" priority />
+          </div>
+        </div>
+      </section>
 
-      <header className="detail-head">
-        <p className="detail-kicker">
-          <span className="pill pill--navy">VibeApp</span>
-          <span>{sdkLabel(app.sdk)} · {app.codeLicense} · By {author.name}</span>
-        </p>
-        <h1>{app.name}</h1>
-        {app.tagline && <p className="detail-lead">{app.tagline}</p>}
-      </header>
-
-      <div className="app-stage">
-        <AppPromo promo={promo} cover={media.cover} name={app.name} mode="page" priority />
-      </div>
-
-      <div className="app-actions">
-        {app.template && (
-          <Link className="btn btn--yellow" href={`/templates/${app.template.id}`}>Use the Template</Link>
-        )}
-        <a className="btn btn--navy" href={links.code} target="_blank" rel="noopener noreferrer">See the code</a>
-        <a className="btn btn--line" href={links.page} {...(isOwnSite(links.page) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>See the page</a>
-        {links.demo && <a className="btn btn--line" href={links.demo} target="_blank" rel="noopener noreferrer">Try the demo</a>}
-      </div>
-
+      <div className="wrap detail">
       <div className="detail-layout">
         <div className="detail-main">
           <section aria-labelledby="about-title">
@@ -193,6 +198,7 @@ export default async function AppPage({ params }: Props) {
             </div>
           </div>
         </aside>
+      </div>
       </div>
     </article>
   )

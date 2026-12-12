@@ -71,7 +71,7 @@ export default async function TemplatePage({ params }: Props) {
     <article className="wrap detail">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
 
-      <Link href="/" className="back-link">All templates</Link>
+      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Templates</Link><span aria-hidden="true">/</span><span>{template.name}</span></nav>
 
       <header className="detail-head">
         <p className="detail-kicker">

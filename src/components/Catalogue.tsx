@@ -57,30 +57,37 @@ export default function Catalogue({ templates }: Props) {
       <form className="filters" role="search" aria-label="Filter templates" onSubmit={(event) => event.preventDefault()}>
         <div className="filters-row">
           <label className="field field--search">
-            <span className="field-label">Search</span>
+            <span className="sr-only">Search</span>
+            <svg className="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Support, invoices, travel"
+              placeholder="Search templates: support, invoices, travel"
               autoComplete="off"
             />
           </label>
 
           {languages.length > 1 && (
             <label className="field">
-              <span className="field-label">Language</span>
+              <span className="sr-only">Language</span>
               <select value={language} onChange={(event) => setLanguage(event.target.value)}>
                 <option value="">Any language</option>
                 {languages.map((code) => <option key={code} value={code}>{languageName(code)}</option>)}
               </select>
             </label>
           )}
+
+          <p className="results-count" role="status" aria-live="polite">
+            {filtered.length} {filtered.length === 1 ? 'template' : 'templates'}
+            {filtering && templates.length !== filtered.length ? ` of ${templates.length}` : ''}
+          </p>
+          {filtering && <button type="button" className="text-button" onClick={reset}>Clear filters</button>}
         </div>
 
         {allTags.length > 0 && (
           <fieldset className="tag-filter">
-            <legend className="field-label">Tags</legend>
+            <legend className="sr-only">Tags</legend>
             <div className="tag-filter-list">
               {allTags.map(({ tag, count }) => (
                 <button
@@ -97,14 +104,6 @@ export default function Catalogue({ templates }: Props) {
           </fieldset>
         )}
       </form>
-
-      <div className="results-bar">
-        <p className="results-count" role="status" aria-live="polite">
-          {filtered.length} {filtered.length === 1 ? 'template' : 'templates'}
-          {filtering && templates.length !== filtered.length ? ` of ${templates.length}` : ''}
-        </p>
-        {filtering && <button type="button" className="text-button" onClick={reset}>Clear filters</button>}
-      </div>
 
       {filtered.length === 0 ? (
         <div className="empty">
