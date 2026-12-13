@@ -10,7 +10,7 @@ import { kindLabel } from '@/lib/templates'
 import type { RootKind } from '@/data/types'
 import { WEBSITE_URL } from '@/lib/site'
 
-export const metadata: Metadata = { title: 'Search', robots: { index: false } }
+export const metadata: Metadata = { title: 'Search', robots: { index: false, follow: true } }
 
 interface Props {
   searchParams: Promise<{ q?: string; type?: string; job?: string; kind?: string }>

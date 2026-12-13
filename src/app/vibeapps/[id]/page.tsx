@@ -6,6 +6,8 @@ import AppPromo from '@/components/AppPromo'
 import { SITE_URL } from '@/lib/site'
 import { appLine, isOwnSite, mainPromo, sdkLabel, shareUrl } from '@/lib/apps'
 import ShareButtons from '@/components/ShareButtons'
+import ItemTextBlock from '@/components/ItemTextBlock'
+import { getItemText } from '@/data/itemTexts'
 import { formatDate, languageName, paragraphs, truncate } from '@/lib/templates'
 
 interface Props {
@@ -24,11 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
   const app = await getApp(id)
   if (!app) return {}
-  const description = truncate(app.tagline ? `${app.tagline} ${app.description}` : app.description, 160)
+  // The app's own title and description when it has its longer text; otherwise from its record.
+  const text = await getItemText('app', app.id)
+  const description = text?.meta.description || truncate(app.tagline ? `${app.tagline} ${app.description}` : app.description, 160)
   const cover = app.media.cover && app.media.cover.imageUrl.startsWith('http') ? app.media.cover : null
   const promo = mainPromo(app.media.promo)
   return {
-    title: `${app.name}: an AI app`,
+    title: text?.meta.title ? { absolute: text.meta.title } : `${app.name}: an AI app`,
     description,
     keywords: app.tags,
     alternates: { canonical: `/vibeapps/${app.id}` },
@@ -50,6 +54,7 @@ export default async function AppPage({ params }: Props) {
   if (!app) notFound()
 
   const { author, links, media } = app
+  const text = await getItemText('app', app.id)
   const promo = mainPromo(media.promo)
   const structuredData = {
     '@context': 'https://schema.org',
@@ -129,6 +134,8 @@ export default async function AppPage({ params }: Props) {
               </ul>
             </section>
           )}
+
+          {text && <ItemTextBlock text={text} name={app.name} />}
 
           <section aria-labelledby="share-title">
             <h2 className="h3" id="share-title">Share it</h2>

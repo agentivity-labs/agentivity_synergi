@@ -8,7 +8,7 @@ import ShelfArt, { type ShelfArtKind } from '@/components/ShelfArt'
 import { JOBS, inJob } from '@/lib/marketplace'
 import { kindLabel } from '@/lib/templates'
 import { appHref } from '@/lib/apps'
-import { START_URL, TRIAL_NOTE, WEBSITE_URL } from '@/lib/site'
+import { SITE_URL, START_URL, TRIAL_NOTE, WEBSITE_URL } from '@/lib/site'
 import type { RootKind } from '@/data/types'
 
 export const revalidate = 60
@@ -19,6 +19,7 @@ const SHARE_DESCRIPTION = 'The AI marketplace. AI apps, agents, teams and automa
 const SHARE_CARD = { url: '/synergi-social-card-1200x630.png', width: 1200, height: 630, alt: 'Synergi by Agentivity. The AI marketplace: AI apps, agents, teams and automations, ready-made.' }
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/' },
   openGraph: { siteName: 'Synergi by Agentivity', type: 'website', locale: 'en_US', url: '/', title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_CARD] },
   twitter: { card: 'summary_large_image', title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_CARD.url] },
 }
@@ -78,8 +79,31 @@ export default async function HomePage() {
   ]
   const screens = apps.map((a) => a.cover?.imageUrl).filter((url): url is string => Boolean(url))
 
+  // For search engines: the site and who publishes it, then every live item with its own page.
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Synergi by Agentivity',
+      url: `${SITE_URL}/`,
+      description: SHARE_DESCRIPTION,
+      publisher: { '@type': 'Organization', name: 'Synergi by Agentivity', url: `${SITE_URL}/`, logo: `${SITE_URL}/synergi-icon-dark-512.png`, parentOrganization: { '@type': 'Organization', name: 'Agentivity', url: WEBSITE_URL } },
+      potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'On Synergi by Agentivity',
+      itemListElement: [
+        ...apps.map((app) => ({ url: `${SITE_URL}/vibeapps/${app.id}`, name: app.name })),
+        ...templates.map((template) => ({ url: `${SITE_URL}/templates/${template.id}`, name: template.name })),
+      ].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
+    },
+  ]
+
   return (
     <div className="mk">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <section className="mk-hero">
         <div className="mk-collage" aria-hidden="true">
           {collage.map((url, i) => <img key={url} src={url} alt="" className={`mk-collage-${i}`} />)}

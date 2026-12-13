@@ -599,3 +599,8 @@ main .chip.is-on { background: #F2F2F0; border-color: #F2F2F0; color: #151515; }
 main .side-card--navy { background: #222; border-color: #333; }
 main .app-show { background: #151515; }
 main .shot-media, main .app-tile { background: #1D1D1D; }
+
+/* An item's longer text (ItemTextBlock): its subheads and steps inside the prose. */
+.item-text .prose h3 { margin-top: 8px; font-size: 16.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.item-text .prose ol { display: flex; flex-direction: column; gap: 6px; padding-left: 1.4em; list-style: decimal; }
+.item-text .prose strong { color: var(--ink); font-weight: 650; }

@@ -6,6 +6,8 @@ import { getAppsBuiltOn } from '@/data/apps'
 import { appHref } from '@/lib/apps'
 import TemplateCover from '@/components/TemplateCover'
 import TemplateGraph from '@/components/TemplateGraph'
+import ItemTextBlock from '@/components/ItemTextBlock'
+import { getItemText } from '@/data/itemTexts'
 import { SITE_URL, WEBSITE_URL } from '@/lib/site'
 import { contentIndent, describeCounts, describeRequirements, formatBytes, formatDate, kindLabel, languageName, paragraphs, truncate } from '@/lib/templates'
 
@@ -25,11 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
   const template = await getTemplate(id)
   if (!template) return {}
-  const description = truncate(template.tagline ? `${template.tagline} ${template.description}` : template.description, 160)
+  // The item's own title and description when it has its longer text; otherwise from its record.
+  const text = await getItemText('template', template.id)
+  const description = text?.meta.description || truncate(template.tagline ? `${template.tagline} ${template.description}` : template.description, 160)
   // The Open Graph picture is the cover itself, served by the marketplace. Fixture covers are inline pictures: not shareable.
   const image = template.cover && template.cover.imageUrl.startsWith('http') ? [{ url: template.cover.imageUrl, alt: template.cover.alt ?? template.name }] : undefined
   return {
-    title: `${template.name} — ${kindLabel(template.root.kind)} template`,
+    title: text?.meta.title ? { absolute: text.meta.title } : `${template.name} — ${kindLabel(template.root.kind)} template`,
     description,
     keywords: template.tags,
     alternates: { canonical: `/templates/${template.id}` },
@@ -50,6 +54,7 @@ export default async function TemplatePage({ params }: Props) {
   if (!template) notFound()
 
   const requirements = describeRequirements(template.requires)
+  const text = await getItemText('template', template.id)
   // The VibeApps built on it: a link to each (a VibeApp is not a Template; its page is under /vibeapps). None when the list cannot be read.
   const builtOn = await getAppsBuiltOn(template.id).catch(() => [])
   const { author } = template
@@ -136,6 +141,8 @@ export default async function TemplatePage({ params }: Props) {
               </ul>
             </details>
           </section>
+
+          {text && <ItemTextBlock text={text} name={template.name} />}
         </div>
 
         <aside className="detail-side" aria-label="Download and details">
