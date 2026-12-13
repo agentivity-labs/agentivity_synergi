@@ -34,7 +34,7 @@ const KINDS: { kind: RootKind; label: string }[] = [
 
 const STEPS = [
   { title: 'Pick one', body: 'An AI app, a team of agents, an agent or an automation, built for a real job.' },
-  { title: 'Open it in Agentivity', body: 'One file carries everything. Import it in your Studio, free to start.' },
+  { title: 'Open it in Agentivity', body: 'One file carries everything. Import it in your Studio.' },
   { title: 'Make it yours', body: 'Your rules, your data, your models. Change anything, then run it.' },
 ]
 
@@ -110,7 +110,7 @@ export default async function HomePage() {
         </div>
         <div className="wrap wrap--wide mk-hero-in">
           <h1>AI apps, agents and teams, <span className="mk-hand">ready to run<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 70 4, 160 3, 297 9" /></svg></span></h1>
-          <p className="mk-hero-line">Pick one, open it in Agentivity, make it yours. Free to start.</p>
+          <p className="mk-hero-line">Pick one, open it in Agentivity, make it yours.</p>
           <MarketSearch size="hero" />
           <p className="mk-popular">
             <span>Popular</span>
@@ -217,7 +217,7 @@ export default async function HomePage() {
           ))}
         </ol>
         <div className="mk-actions">
-          <a className="mk-cta" href={START_URL}>Start free</a>
+          <a className="mk-cta" href={START_URL}>Start your trial</a>
           <span className="trial-note">{TRIAL_NOTE}</span>
         </div>
       </section>
