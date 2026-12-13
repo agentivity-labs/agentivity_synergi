@@ -5,25 +5,33 @@ import { cardSummary, describeCounts, kindLabel } from '@/lib/templates'
 
 interface Props {
   template: CatalogueTemplate
+  /** Its agents by name, when known: shown as pills. */
+  agents?: string[]
   priority?: boolean
 }
 
-/** One Template on the shelf: its picture first (its line shows on it under the pointer), then its name and what it holds. */
-export default function TemplateCard({ template, priority = false }: Props) {
+/** One Solution, the same card as the home's: landscape, its picture tilted under a light veil, then its name, its line and
+ *  what it holds as pills (a few agents by name, then the rest of its content). */
+export default function TemplateCard({ template, agents = [], priority = false }: Props) {
+  const named = agents.filter((name) => name !== template.name)
+  // The rest of its content, without what the kind label already says ("1 workflow" on a workflow) or the agents already named.
+  const own = `1 ${template.root.kind.toLowerCase()}`
+  const rest = describeCounts(template.counts).split(' · ').filter((part) => part && part !== own && !(named.length > 0 && / agents?$/.test(part)))
   return (
-    <article className="shot">
-      <div className="shot-media">
-        <TemplateCover template={template} priority={priority} />
-        <p className="shot-over" aria-hidden="true">{cardSummary(template)}</p>
-      </div>
-      <div className="shot-meta">
-        <h3 className="shot-name">
-          {/* The link stretches over the whole card (see .shot-link::after). */}
-          <Link href={`/templates/${template.id}`} className="shot-link">{template.name}</Link>
-        </h3>
-        <span className="pill">{kindLabel(template.root.kind)}</span>
-      </div>
-      <p className="shot-sub">{describeCounts(template.counts)} · By {template.author.name}</p>
-    </article>
+    <Link href={`/templates/${template.id}`} className="mk-job mk-job--solutions">
+      <span className="mk-job-pic"><TemplateCover template={template} priority={priority} /></span>
+      <span className="mk-job-body">
+        <span className="mk-job-text">
+          <strong>{template.name}</strong>
+          <span>{cardSummary(template, 90)}</span>
+        </span>
+        <span className="mk-job-pills">
+          {named.slice(0, 2).map((name) => <span key={name} className="mk-pill">{name}</span>)}
+          {named.length > 2 && <span className="mk-pill mk-pill--more">+{named.length - 2} agents</span>}
+          {rest.map((part) => <span key={part} className="mk-pill mk-pill--more">{part}</span>)}
+        </span>
+      </span>
+      <span className="mk-job-count mk-job-kind">{kindLabel(template.root.kind)}</span>
+    </Link>
   )
 }

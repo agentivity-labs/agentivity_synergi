@@ -2,32 +2,34 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import MarketSearch from '@/components/MarketSearch'
 
 interface Props {
   /** How many of each are published; left out when the marketplace could not be read. */
   counts: { templates?: number; vibeapps?: number }
 }
 
-/** Synergi's own bar, under the website's header and on every page: its two sections, always in sight. */
+/** Synergi's own bar, under the website's header: its name, its two shelves, and its search (the home and the results have their own). */
 export default function StoreBar({ counts }: Props) {
   const path = usePathname() ?? '/'
-  const section = path.startsWith('/vibeapps') ? 'vibeapps' : 'templates'
-  const tabs = [
-    { key: 'templates', href: '/', label: 'Templates', count: counts.templates },
-    { key: 'vibeapps', href: '/vibeapps', label: 'VibeApps', count: counts.vibeapps },
-  ] as const
+  const links = [
+    { href: '/vibeapps', label: 'VibeApps', count: counts.vibeapps },
+    { href: '/templates', label: 'Solutions', count: counts.templates },
+  ]
 
   return (
     <div className="store-bar">
       <div className="wrap wrap--wide store-bar-in">
-        <nav className="store-tabs" aria-label="Synergi">
-          {tabs.map((tab) => (
-            <Link key={tab.key} href={tab.href} aria-current={section === tab.key ? 'page' : undefined}>
-              {tab.label}
-              {tab.count !== undefined && <span className="store-count">{tab.count}</span>}
+        <Link href="/" className="store-name">Synergi <span>AI marketplace</span></Link>
+        <nav className="store-links" aria-label="Synergi">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={path.startsWith(link.href) ? 'page' : undefined}>
+              {link.label}
+              {link.count !== undefined && <span className="store-count">{link.count}</span>}
             </Link>
           ))}
         </nav>
+        {path !== '/' && path !== '/search' && <MarketSearch />}
       </div>
     </div>
   )

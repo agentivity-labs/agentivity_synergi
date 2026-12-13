@@ -58,3 +58,9 @@ export async function getTemplate(id: string): Promise<CatalogueTemplateDetail |
   const { data } = await getJson<ApiOne>(`${TEMPLATES_URL}/${encodeURIComponent(id)}`)
   return withLinks(data)
 }
+
+/** The names of each Solution's agents, by Solution id, for the cards; a Solution whose detail cannot be read has none. */
+export async function getAgentNames(templates: CatalogueTemplate[]): Promise<Record<string, string[]>> {
+  const details = await Promise.all(templates.map((t) => getTemplate(t.id).catch(() => undefined)))
+  return Object.fromEntries(templates.map((t, i) => [t.id, (details[i]?.contents ?? []).filter((c) => c.kind === 'agent').map((c) => c.name)]))
+}

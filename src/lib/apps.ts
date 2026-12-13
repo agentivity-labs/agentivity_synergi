@@ -33,7 +33,5 @@ export const isOwnSite = (url: string): boolean => !/^https:\/\/(www\.)?agentivi
  *  when it has no page or its page is on its author's site, so that sharing it still leads to its Template. */
 export const shareUrl = (pageUrl: string | null, sheetUrl: string): string => (!pageUrl || isOwnSite(pageUrl) ? sheetUrl : pageUrl)
 
-/** Where a VibeApp leads from a card or a list: its page on agentivity.io, made to draw people in, when it has one; its sheet
- *  here otherwise (no page, or a page on its author's site). */
-export const appHref = (app: { id: string; links: { page: string | null } }): string =>
-  app.links.page && !isOwnSite(app.links.page) ? app.links.page : `/vibeapps/${app.id}`
+/** Where a VibeApp leads from a card or a list: its page whenever it has one (ours or its author's), its sheet here otherwise. */
+export const appHref = (app: { id: string; links: { page: string | null } }): string => app.links.page ?? `/vibeapps/${app.id}`

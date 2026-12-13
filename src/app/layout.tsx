@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/site'
 import '@/styles/globals.css'
 
 // Same typefaces as the main website: Instrument Serif for headlines, Hanken Grotesk for everything else.
-const FONTS = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap'
+const FONTS = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

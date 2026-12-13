@@ -7,7 +7,7 @@ export default function NotFound() {
         <h1>This page <span>got lost.</span></h1>
         <p>It does not exist, or the Template was removed.</p>
       </div>
-      <Link className="btn btn--navy" href="/">Browse the templates</Link>
+      <Link className="btn btn--navy" href="/">Back to Synergi</Link>
     </section>
   )
 }

@@ -7,6 +7,8 @@ import { collectLanguages, collectTags, filterTemplates, languageName } from '@/
 
 interface Props {
   templates: CatalogueTemplate[]
+  /** The names of each Solution's agents, by id. */
+  agentsOf?: Record<string, string[]>
 }
 
 /** Reads the filters kept in the address, so a filtered view can be shared or reloaded. */
@@ -19,7 +21,7 @@ function readAddress(): { query: string; tags: string[]; language: string } {
  * The catalogue with its filters. The site is static: the list comes from the build, and filtering happens here,
  * with the same rules as the marketplace API (every tag must match, search terms match the start of a word).
  */
-export default function Catalogue({ templates }: Props) {
+export default function Catalogue({ templates, agentsOf = {} }: Props) {
   const [query, setQuery] = useState('')
   const [tags, setTags] = useState<string[]>([])
   const [language, setLanguage] = useState('')
@@ -112,8 +114,8 @@ export default function Catalogue({ templates }: Props) {
           <button type="button" className="btn btn--sm btn--line" onClick={reset}>Clear filters</button>
         </div>
       ) : (
-        <div className="card-grid">
-          {filtered.map((template, index) => <TemplateCard key={template.id} template={template} priority={index < 3} />)}
+        <div className="mk-jobs mk-jobs--wide">
+          {filtered.map((template, index) => <TemplateCard key={template.id} template={template} agents={agentsOf[template.id]} priority={index < 3} />)}
         </div>
       )}
     </>

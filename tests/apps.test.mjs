@@ -45,8 +45,8 @@ test("an App is shared by its page on agentivity.io, by its sheet when its page 
   assert.equal(shareUrl(null, sheet), sheet)
 })
 
-test("a VibeApp leads to its page on agentivity.io, to its sheet here when it has no page or one on its author's site", () => {
+test('a VibeApp leads to its page whenever it has one, to its sheet here otherwise', () => {
   assert.equal(appHref({ id: 'momentum', links: { page: 'https://www.agentivity.io/apps/momentum/' } }), 'https://www.agentivity.io/apps/momentum/')
-  assert.equal(appHref({ id: 'ledger', links: { page: 'https://ledger.example.net' } }), '/vibeapps/ledger')
+  assert.equal(appHref({ id: 'ledger', links: { page: 'https://ledger.example.net' } }), 'https://ledger.example.net')
   assert.equal(appHref({ id: 'ledger', links: { page: null } }), '/vibeapps/ledger')
 })
