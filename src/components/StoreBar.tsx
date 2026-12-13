@@ -13,7 +13,7 @@ interface Props {
 export default function StoreBar({ counts }: Props) {
   const path = usePathname() ?? '/'
   const links = [
-    { href: '/vibeapps', label: 'VibeApps', count: counts.vibeapps },
+    { href: '/vibeapps', label: 'AI apps', count: counts.vibeapps },
     { href: '/templates', label: 'Solutions', count: counts.templates },
   ]
 

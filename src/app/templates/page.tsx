@@ -4,7 +4,7 @@ import Catalogue from '@/components/Catalogue'
 import { TRIAL_NOTE, WEBSITE_URL } from '@/lib/site'
 
 const STEPS = [
-  { title: 'Pick a Template', body: 'Each one is a complete Solution: a team, a workflow or an agent, with everything it needs.' },
+  { title: 'Pick a Template', body: 'Each one is a complete Solution: a team, an automation or an agent, with everything it needs.' },
   { title: 'Download the file', body: 'One file carries everything. No account is needed to download it.' },
   { title: 'Import it in the Studio', body: 'In the Agentivity Studio, open Templates, then Import from file. Then make it yours.' },
 ]
@@ -12,8 +12,8 @@ const STEPS = [
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Solutions: ready-made AI teams, agents and workflows',
-  description: 'Ready-made AI Solutions for Agentivity. Each Template is a complete Solution in one file: its team or workflow, its agents and its data tables.',
+  title: 'Solutions: ready-made AI teams, agents and automations',
+  description: 'Ready-made AI Solutions by Agentivity. Each Template is a complete Solution in one file: its team or automation, its agents and its data tables.',
   alternates: { canonical: '/templates' },
 }
 

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cover = app.media.cover && app.media.cover.imageUrl.startsWith('http') ? app.media.cover : null
   const promo = mainPromo(app.media.promo)
   return {
-    title: `${app.name}: a VibeApp`,
+    title: `${app.name}: an AI app`,
     description,
     keywords: app.tags,
     alternates: { canonical: `/vibeapps/${app.id}` },
@@ -74,11 +74,11 @@ export default async function AppPage({ params }: Props) {
       {/* The showroom: the App's promo card large, in its own format, on a dark stage, with what to do next. */}
       <section className="app-show">
         <div className="wrap wrap--wide">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/vibeapps">VibeApps</Link><span aria-hidden="true">/</span><span>{app.name}</span></nav>
+          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/vibeapps">AI apps</Link><span aria-hidden="true">/</span><span>{app.name}</span></nav>
           <header className="app-show-head">
             <div className="app-show-title">
               <p className="detail-kicker">
-                <span className="pill pill--yellow">VibeApp</span>
+                <span className="pill pill--yellow">AI app</span>
                 <span>{sdkLabel(app.sdk)} · {app.codeLicense} · By {author.name}</span>
               </p>
               <h1>{app.name}</h1>

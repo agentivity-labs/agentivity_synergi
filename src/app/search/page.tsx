@@ -30,7 +30,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const total = found.solutions.length + found.vibeapps.length
   const agentsOf = await getAgentNames(found.solutions)
 
-  const title = job ? job.name : kind ? `${kindLabel(kind)}s` : q ? `“${q}”` : type === 'vibeapps' ? 'VibeApps' : type === 'solutions' ? 'Solutions' : 'Everything'
+  const title = job ? job.name : kind ? `${kindLabel(kind)}s` : q ? `“${q}”` : type === 'vibeapps' ? 'AI apps' : type === 'solutions' ? 'Solutions' : 'Everything'
 
   return (
     <>
@@ -44,7 +44,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
       {found.vibeapps.length > 0 && (
         <section className="wrap wrap--wide mk-shelf" aria-labelledby="found-apps">
-          <h2 id="found-apps" className="mk-shelf-title">VibeApps</h2>
+          <h2 id="found-apps" className="mk-shelf-title">AI apps</h2>
           <div className="app-grid">{found.vibeapps.map((app, i) => <AppCard key={app.id} app={app} priority={i < 3} />)}</div>
         </section>
       )}

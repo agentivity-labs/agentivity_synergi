@@ -6,7 +6,7 @@ import { WEBSITE_URL } from '@/lib/site'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'VibeApps: apps built with Agentivity',
+  title: 'AI apps built with Agentivity',
   description: 'Set the goal. The VibeApp handles the rest. Apps built with Agentivity, each with its code, its page and the Template it is built on.',
   alternates: { canonical: '/vibeapps' },
 }
@@ -30,8 +30,8 @@ export default async function VibeAppsPage() {
         </div>
       </section>
 
-      <section className="wrap wrap--wide store-shelf" id="vibeapps" aria-label="VibeApps">
-        <p className="results-count">{apps.length} {apps.length === 1 ? 'VibeApp' : 'VibeApps'}</p>
+      <section className="wrap wrap--wide store-shelf" id="vibeapps" aria-label="AI apps">
+        <p className="results-count">{apps.length} {apps.length === 1 ? 'AI app' : 'AI apps'}</p>
         {apps.length > 0 && (
           <div className="app-grid">
             {apps.map((app, index) => <AppCard key={app.id} app={app} priority={index < 4} />)}

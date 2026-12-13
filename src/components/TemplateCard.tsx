@@ -14,8 +14,8 @@ interface Props {
  *  what it holds as pills (a few agents by name, then the rest of its content). */
 export default function TemplateCard({ template, agents = [], priority = false }: Props) {
   const named = agents.filter((name) => name !== template.name)
-  // The rest of its content, without what the kind label already says ("1 workflow" on a workflow) or the agents already named.
-  const own = `1 ${template.root.kind.toLowerCase()}`
+  // The rest of its content, without what the kind label already says ("1 automation" on an automation) or the agents already named.
+  const own = `1 ${kindLabel(template.root.kind).toLowerCase()}`
   const rest = describeCounts(template.counts).split(' · ').filter((part) => part && part !== own && !(named.length > 0 && / agents?$/.test(part)))
   return (
     <Link href={`/templates/${template.id}`} className="mk-job mk-job--solutions">

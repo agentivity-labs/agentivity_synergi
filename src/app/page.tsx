@@ -17,11 +17,11 @@ const PUBLISH_URL = `${WEBSITE_URL}/docs/guides/share-a-template/`
 const KINDS: { kind: RootKind; label: string }[] = [
   { kind: 'team', label: 'Teams' },
   { kind: 'agent', label: 'Agents' },
-  { kind: 'workflow', label: 'Workflows' },
+  { kind: 'workflow', label: 'Automations' },
 ]
 
 const STEPS = [
-  { title: 'Pick one', body: 'A VibeApp, a team of agents, an agent or a workflow, built for a real job.' },
+  { title: 'Pick one', body: 'An AI app, a team of agents, an agent or an automation, built for a real job.' },
   { title: 'Open it in Agentivity', body: 'One file carries everything. Import it in your Studio, free to start.' },
   { title: 'Make it yours', body: 'Your rules, your data, your models. Change anything, then run it.' },
 ]
@@ -52,7 +52,7 @@ export default async function HomePage() {
     }).filter((j) => j.count > 0)
   }
   const jobLines = [
-    { type: 'vibeapps', label: 'VibeApps', jobs: jobLine(apps) },
+    { type: 'vibeapps', label: 'AI apps', jobs: jobLine(apps) },
     { type: 'solutions', label: 'Solutions', jobs: jobLine(templates) },
   ].filter((line) => line.jobs.length > 0)
 
@@ -61,7 +61,7 @@ export default async function HomePage() {
     .filter((url): url is string => Boolean(url))
     .slice(0, 6)
   const shelves: { href: string; label: string; count: number; art: ShelfArtKind }[] = [
-    { href: '/vibeapps', label: 'VibeApps', count: apps.length, art: 'vibeapps' },
+    { href: '/vibeapps', label: 'AI apps', count: apps.length, art: 'vibeapps' },
     ...KINDS.map(({ kind, label }) => ({ href: `/search?type=solutions&kind=${kind}`, label, count: templates.filter((t) => t.root.kind === kind).length, art: kind as ShelfArtKind })),
     { href: '/templates', label: 'All Solutions', count: templates.length, art: 'all' },
   ]
@@ -88,7 +88,7 @@ export default async function HomePage() {
         <div className="mk-section-head">
           <div>
             <h2 id="types-title" className="mk-section-title">Everything you can build, ready-made</h2>
-            <p className="mk-section-line">Apps people talk to, and the teams, agents and workflows behind them.</p>
+            <p className="mk-section-line">Apps people talk to, and the teams, agents and automations behind them.</p>
           </div>
         </div>
         <div className="mk-shelves">
@@ -105,10 +105,10 @@ export default async function HomePage() {
         <section className="wrap wrap--wide mk-section" aria-labelledby="apps-title">
           <div className="mk-section-head">
             <div>
-              <h2 id="apps-title" className="mk-section-title">VibeApps, made to be talked to</h2>
+              <h2 id="apps-title" className="mk-section-title">AI apps, made to be talked to</h2>
               <p className="mk-section-line">Each one runs on a team of agents. Open it, try it, take its code.</p>
             </div>
-            <Link className="mk-pill-link" href="/vibeapps">See all VibeApps</Link>
+            <Link className="mk-pill-link" href="/vibeapps">See all AI apps</Link>
           </div>
           <div className={`mk-stage mk-stage--${Math.min(apps.length, 3)}`}>
             {apps.slice(0, 3).map((app, i) => (
@@ -131,7 +131,7 @@ export default async function HomePage() {
         <div className="mk-section-head">
           <div>
             <h2 id="jobs-title" className="mk-section-title">Find one for your job</h2>
-            <p className="mk-section-line">Apps people talk to, or the teams, agents and workflows to run it yourself.</p>
+            <p className="mk-section-line">Apps people talk to, or the teams, agents and automations to run it yourself.</p>
           </div>
         </div>
         {jobLines.map((line) => (
@@ -189,7 +189,7 @@ export default async function HomePage() {
 
       <section className="wrap wrap--wide mk-publish" aria-labelledby="publish-title">
         <h2 id="publish-title">Built something with Agentivity? <span className="mk-serif">Put it on the shelf.</span></h2>
-        <p>Publish it on Synergi: a Solution, a VibeApp. Everyone who comes looking for it finds it, with your name on it.</p>
+        <p>Publish it on Synergi: a Solution, an AI app. Everyone who comes looking for it finds it, with your name on it.</p>
         <a className="mk-cta" href={PUBLISH_URL}>Publish yours</a>
       </section>
     </div>

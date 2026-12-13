@@ -13,8 +13,8 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Synergi — Ready-made AI Solutions for Agentivity', template: '%s | Synergi by Agentivity' },
-  description: 'Browse ready-made AI Solutions for Agentivity. Each Template is a complete Solution in one file, with its team or workflow, its agents and its data tables, to import in the Studio.',
+  title: { default: 'Synergi by Agentivity: the AI marketplace', template: '%s | Synergi by Agentivity' },
+  description: 'The AI marketplace. AI apps, agents, teams and automations, ready-made. Use one for your job today, or make it yours and launch it.',
   openGraph: { siteName: 'Synergi by Agentivity', type: 'website', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },
   icons: { icon: '/favicon.svg' },

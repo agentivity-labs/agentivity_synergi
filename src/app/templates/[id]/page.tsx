@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const ROOT_HEADING: Record<string, string> = {
   team: 'The team at a glance',
-  workflow: 'The workflow at a glance',
+  workflow: 'The automation at a glance',
   agent: 'The agent at a glance',
 }
 
@@ -153,7 +153,7 @@ export default async function TemplatePage({ params }: Props) {
 
           {builtOn.length > 0 && (
             <div className="side-card">
-              <h2 className="side-title">{builtOn.length === 1 ? 'A VibeApp built on it' : 'VibeApps built on it'}</h2>
+              <h2 className="side-title">{builtOn.length === 1 ? 'An AI app built on it' : 'AI apps built on it'}</h2>
               <ul className="side-list">
                 {builtOn.map((app) => (
                   <li key={app.id}><Link className="text-link" href={appHref(app)}>{app.name}</Link>{app.tagline ? ` · ${app.tagline}` : ''}</li>

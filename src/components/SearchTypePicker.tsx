@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import type { SearchType } from '@/lib/marketplace'
 
 const OPTIONS: { value: SearchType; label: string; line: string }[] = [
-  { value: 'all', label: 'Everything', line: 'Solutions and VibeApps' },
-  { value: 'solutions', label: 'Solutions', line: 'Teams, agents, workflows' },
-  { value: 'vibeapps', label: 'VibeApps', line: 'Apps people talk to' },
+  { value: 'all', label: 'Everything', line: 'Solutions and AI apps' },
+  { value: 'solutions', label: 'Solutions', line: 'Teams, agents, automations' },
+  { value: 'vibeapps', label: 'AI apps', line: 'Apps people talk to' },
 ]
 
 /** What the search looks in, as a menu in Synergi's style. Its choice goes with the form as `type`. */
