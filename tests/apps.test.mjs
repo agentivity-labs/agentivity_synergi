@@ -9,7 +9,7 @@ test('fixtures have the shape of the marketplace API for Apps', () => {
   for (const app of APP_FIXTURES) {
     assert.match(app.id, /^[a-z0-9-]{3,64}$/)
     assert.match(app.links.code, /^https:\/\//)
-    assert.match(app.links.page, /^https:\/\//)
+    if (app.links.page !== null) assert.match(app.links.page, /^https:\/\//)
     assert.ok(['react', 'flutter', 'other'].includes(app.sdk))
     assert.ok(app.codeLicense.length > 0)
   }
@@ -42,4 +42,5 @@ test("an App is shared by its page on agentivity.io, by its sheet when its page 
   const sheet = 'https://synergi.agentivity.io/vibeapps/momentum'
   assert.equal(shareUrl('https://www.agentivity.io/apps/momentum/', sheet), 'https://www.agentivity.io/apps/momentum/')
   assert.equal(shareUrl('https://ledger.example.net', sheet), sheet)
+  assert.equal(shareUrl(null, sheet), sheet)
 })

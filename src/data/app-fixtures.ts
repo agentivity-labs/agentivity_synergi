@@ -49,7 +49,7 @@ export const APP_FIXTURES: AppDetail[] = [
     tags: ['finance', 'receipts'],
     language: 'en',
     author: { id: 'jane-doe', name: 'Jane Doe', url: null, avatarUrl: null, bio: null },
-    links: { code: 'https://codeberg.example/jane/ledger', page: 'https://ledger.example.net', demo: null },
+    links: { code: 'https://codeberg.example/jane/ledger', page: null, demo: null },
     codeLicense: 'Apache-2.0',
     sdk: 'flutter',
     templateId: null,

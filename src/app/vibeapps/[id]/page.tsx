@@ -63,7 +63,7 @@ export default async function AppPage({ params }: Props) {
     keywords: app.tags.join(', '),
     dateModified: app.updatedAt,
     author: { '@type': 'Organization', name: author.name, ...(author.url ? { url: author.url } : {}) },
-    sameAs: [links.page, links.code],
+    sameAs: [links.page, links.code].filter(Boolean),
     ...(media.cover && media.cover.imageUrl.startsWith('http') ? { image: media.cover.imageUrl } : {}),
   }
 
@@ -89,7 +89,9 @@ export default async function AppPage({ params }: Props) {
                 <Link className="btn btn--yellow" href={`/templates/${app.template.id}`}>Use the Template</Link>
               )}
               <a className="btn btn--white" href={links.code} target="_blank" rel="noopener noreferrer">See the code</a>
-              <a className="btn btn--ghost" href={links.page} {...(isOwnSite(links.page) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>See the page</a>
+              {links.page && (
+                <a className="btn btn--ghost" href={links.page} {...(isOwnSite(links.page) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>See the page</a>
+              )}
               {links.demo && <a className="btn btn--ghost" href={links.demo} target="_blank" rel="noopener noreferrer">Try the demo</a>}
             </div>
           </header>

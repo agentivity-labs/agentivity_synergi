@@ -30,5 +30,5 @@ export function appLine(app: Pick<AppSummary, 'tagline' | 'description'>): strin
 export const isOwnSite = (url: string): boolean => !/^https:\/\/(www\.)?agentivity\.io\//.test(url)
 
 /** What is shared of an App: its page on agentivity.io, made to draw people in (its film, its screens, its story); the sheet here
- *  when the page is on its author's site, so that sharing it still leads to its Template. */
-export const shareUrl = (pageUrl: string, sheetUrl: string): string => (isOwnSite(pageUrl) ? sheetUrl : pageUrl)
+ *  when it has no page or its page is on its author's site, so that sharing it still leads to its Template. */
+export const shareUrl = (pageUrl: string | null, sheetUrl: string): string => (!pageUrl || isOwnSite(pageUrl) ? sheetUrl : pageUrl)

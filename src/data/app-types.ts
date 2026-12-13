@@ -16,7 +16,8 @@ export interface AppLinks {
   /** Where its code is: any Git host. */
   code: string
   /** Its page: ours, or the author's own site. */
-  page: string
+  /** Its own page, when it has one: wished for, not required (its sheet here is its page otherwise). */
+  page: string | null
   demo: string | null
 }
 
