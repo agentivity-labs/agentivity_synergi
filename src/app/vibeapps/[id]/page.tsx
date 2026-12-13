@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { getApp, getApps } from '@/data/apps'
 import AppPromo from '@/components/AppPromo'
 import { SITE_URL } from '@/lib/site'
-import { appLine, isOwnSite, mainPromo, sdkLabel } from '@/lib/apps'
+import { appLine, isOwnSite, mainPromo, sdkLabel, shareUrl } from '@/lib/apps'
 import ShareButtons from '@/components/ShareButtons'
 import { formatDate, languageName, paragraphs, truncate } from '@/lib/templates'
 
@@ -131,7 +131,7 @@ export default async function AppPage({ params }: Props) {
           <section aria-labelledby="share-title">
             <h2 className="h3" id="share-title">Share it</h2>
             <p className="hint">Its page, with its picture, on X or LinkedIn.</p>
-            <ShareButtons url={`${SITE_URL}/vibeapps/${app.id}`} text={`${app.name}: ${appLine(app)}`} />
+            <ShareButtons url={shareUrl(links.page, `${SITE_URL}/vibeapps/${app.id}`)} text={`${app.name}: ${appLine(app)}`} />
           </section>
         </div>
 

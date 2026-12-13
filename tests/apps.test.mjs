@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { APP_FIXTURES } from '../src/data/app-fixtures.ts'
-import { appLine, aspectOf, isOwnSite, mainPromo, sdkLabel, shareLinks } from '../src/lib/apps.ts'
+import { appLine, aspectOf, isOwnSite, mainPromo, sdkLabel, shareLinks, shareUrl } from '../src/lib/apps.ts'
 
 test('fixtures have the shape of the marketplace API for Apps', () => {
   assert.ok(APP_FIXTURES.length >= 2)
@@ -36,4 +36,10 @@ test('the words of an App', () => {
   assert.equal(appLine({ tagline: null, description: 'x'.repeat(200) }).length, 140)
   assert.ok(!isOwnSite('https://www.agentivity.io/apps/momentum/'))
   assert.ok(isOwnSite('https://ledger.example.net'))
+})
+
+test("an App is shared by its page on agentivity.io, by its sheet when its page is on its author's site", () => {
+  const sheet = 'https://synergi.agentivity.io/vibeapps/momentum'
+  assert.equal(shareUrl('https://www.agentivity.io/apps/momentum/', sheet), 'https://www.agentivity.io/apps/momentum/')
+  assert.equal(shareUrl('https://ledger.example.net', sheet), sheet)
 })
