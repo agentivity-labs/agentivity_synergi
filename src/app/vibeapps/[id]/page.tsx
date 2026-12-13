@@ -4,7 +4,8 @@ import type { Metadata } from 'next'
 import { getApp, getApps } from '@/data/apps'
 import AppPromo from '@/components/AppPromo'
 import { SITE_URL } from '@/lib/site'
-import { downloadUrl, fileNameOf, formatSize, isOwnSite, mainPromo, ratioUse, sdkLabel } from '@/lib/apps'
+import { appLine, isOwnSite, mainPromo, sdkLabel } from '@/lib/apps'
+import ShareButtons from '@/components/ShareButtons'
 import { formatDate, languageName, paragraphs, truncate } from '@/lib/templates'
 
 interface Props {
@@ -65,13 +66,6 @@ export default async function AppPage({ params }: Props) {
     sameAs: [links.page, links.code],
     ...(media.cover && media.cover.imageUrl.startsWith('http') ? { image: media.cover.imageUrl } : {}),
   }
-
-  // What can be shared: each ratio of the animation (its MP4 and its GIF), else the cover until the animation is made.
-  const shares = media.promo.flatMap((p) => [
-    ...(p.mp4 ? [{ key: `${p.ratio}-mp4`, ratio: p.ratio, label: `${p.ratio} · MP4`, use: ratioUse(p.ratio), url: p.mp4.url, bytes: p.mp4.bytes, file: fileNameOf(app.id, p.ratio, 'mp4') }] : []),
-    ...(p.gif ? [{ key: `${p.ratio}-gif`, ratio: p.ratio, label: `${p.ratio} · GIF`, use: ratioUse(p.ratio), url: p.gif.url, bytes: p.gif.bytes, file: fileNameOf(app.id, p.ratio, 'gif') }] : []),
-  ])
-  const coverExtension = media.cover?.imageUrl.match(/\.(png|jpe?g|webp)(?:\?|$)/)?.[1] ?? 'png'
 
   return (
     <article className="app-detail">
@@ -136,25 +130,8 @@ export default async function AppPage({ params }: Props) {
 
           <section aria-labelledby="share-title">
             <h2 className="h3" id="share-title">Share it</h2>
-            <p className="hint">
-              {shares.length > 0 ? 'The animation in each format, ready to post.' : 'Its picture, ready to post.'}
-            </p>
-            <ul className="app-share">
-              {shares.map((share) => (
-                <li key={share.key}>
-                  <span className="app-share-what"><strong>{share.label}</strong><span>{share.use} · {formatSize(share.bytes)}</span></span>
-                  <a className="btn btn--sm btn--line" href={downloadUrl(share.url, share.file)} download={share.file}>Download</a>
-                </li>
-              ))}
-              {media.cover && (
-                <li>
-                  <span className="app-share-what"><strong>Picture · {coverExtension.toUpperCase()}</strong><span>Any post</span></span>
-                  <a className="btn btn--sm btn--line" href={downloadUrl(media.cover.imageUrl, fileNameOf(app.id, 'cover', coverExtension))} download={fileNameOf(app.id, 'cover', coverExtension)}>
-                    Download
-                  </a>
-                </li>
-              )}
-            </ul>
+            <p className="hint">Its page, with its picture, on X or LinkedIn.</p>
+            <ShareButtons url={`${SITE_URL}/vibeapps/${app.id}`} text={`${app.name}: ${appLine(app)}`} />
           </section>
         </div>
 

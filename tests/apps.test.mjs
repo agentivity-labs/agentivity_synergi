@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { APP_FIXTURES } from '../src/data/app-fixtures.ts'
-import { appLine, aspectOf, downloadUrl, fileNameOf, formatSize, isOwnSite, mainPromo, ratioUse, sdkLabel } from '../src/lib/apps.ts'
+import { appLine, aspectOf, isOwnSite, mainPromo, sdkLabel, shareLinks } from '../src/lib/apps.ts'
 
 test('fixtures have the shape of the marketplace API for Apps', () => {
   assert.ok(APP_FIXTURES.length >= 2)
@@ -24,21 +24,15 @@ test('the promo shown first is the 16:9 one, else the first there is', () => {
   assert.equal(mainPromo([]), null)
 })
 
-test('a file of the marketplace is saved, not opened, under a readable name', () => {
-  const stored = 'https://abc.supabase.co/storage/v1/object/public/app-media/momentum/promo-16x9.mp4?v=1a2b3c'
-  assert.equal(downloadUrl(stored, 'momentum-16x9.mp4'), `${stored}&download=momentum-16x9.mp4`)
-  assert.equal(downloadUrl('https://abc.supabase.co/storage/v1/object/public/app-media/x.gif', 'x.gif'), 'https://abc.supabase.co/storage/v1/object/public/app-media/x.gif?download=x.gif')
-  assert.equal(downloadUrl('https://elsewhere.example/x.gif', 'x.gif'), 'https://elsewhere.example/x.gif')
-  assert.equal(fileNameOf('momentum', '9:16', 'gif'), 'momentum-9x16.gif')
-  assert.equal(fileNameOf('momentum', 'cover', 'png'), 'momentum-cover.png')
+test('a page is shared on X and LinkedIn by its address', () => {
+  const links = shareLinks('https://synergi.agentivity.io/vibeapps/momentum', 'Momentum: five coaches & one plan')
+  assert.equal(links.x, 'https://x.com/intent/post?text=Momentum%3A%20five%20coaches%20%26%20one%20plan&url=https%3A%2F%2Fsynergi.agentivity.io%2Fvibeapps%2Fmomentum')
+  assert.equal(links.linkedin, 'https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsynergi.agentivity.io%2Fvibeapps%2Fmomentum')
 })
 
 test('the words of an App', () => {
   assert.equal(sdkLabel('react'), 'React SDK')
-  assert.equal(ratioUse('9:16'), 'Shorts, Reels')
   assert.equal(aspectOf('16:9'), '16 / 9')
-  assert.equal(formatSize(2_400_000), '2.3 MB')
-  assert.equal(formatSize(640 * 1024), '640 KB')
   assert.equal(appLine({ tagline: null, description: 'x'.repeat(200) }).length, 140)
   assert.ok(!isOwnSite('https://www.agentivity.io/apps/momentum/'))
   assert.ok(isOwnSite('https://ledger.example.net'))

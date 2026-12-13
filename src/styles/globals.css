@@ -374,14 +374,11 @@ a.sm-sol:hover { color: var(--ink); text-decoration: underline; text-underline-o
 .app-stage .app-promo { width: auto; max-width: 100%; max-height: 72vh; border-radius: 16px; background: transparent; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .08); }
 .app-stage .app-promo:not([style*="16 / 9"]) { height: 72vh; }
 .app-stage .app-promo video, .app-stage .app-promo img { object-fit: contain; }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .app-detail .detail { padding-top: 32px; }
 .app-shots { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; }
 .app-shots li { flex: none; width: clamp(170px, 18vw, 220px); scroll-snap-align: start; }
 .app-shots img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--mist); box-shadow: 0 18px 32px -24px rgba(16, 26, 46, .55); }
-.app-share { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 10px; }
-.app-share li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); }
-.app-share-what { display: flex; flex-direction: column; gap: 1px; font-size: 14px; }
-.app-share-what span { color: var(--ink-3); font-size: 12.5px; }
 
 /* On a phone the tags make one line that scrolls sideways, so the shelf starts on the first screen. */
 @media (max-width: 720px) {
