@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react'
 import Link from 'next/link'
 import GitHubIcon from '@/components/GitHubIcon'
-import { GITHUB_URL, INSTALL_URL, NAV_LINKS, PRODUCT_MENU, SOLUTIONS_MENU, START_URL, WEBSITE_URL, type NavLink } from '@/lib/site'
+import { GITHUB_URL, NAV_LINKS, PRODUCT_MENU, SOLUTIONS_MENU, START_URL, WEBSITE_URL, type NavLink } from '@/lib/site'
 
 // Line icons of the Product menu, drawn on a 24px grid with the current colour.
 const ICONS: Record<string, ReactNode> = {
@@ -215,7 +215,6 @@ export default function SiteHeader() {
             </div>
           </details>
           {NAV_LINKS.map((link) => <NavItem key={link.label} link={link} onNavigate={() => setOpen(false)} />)}
-          <a href={INSTALL_URL}>Install Community</a>
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">Star on GitHub</a>
         </nav>
         <a className="btn btn--navy sh-menu-cta" href={START_URL}>Start your trial</a>

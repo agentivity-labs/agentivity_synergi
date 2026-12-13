@@ -179,7 +179,7 @@ export default async function TemplatePage({ params }: Props) {
                 {requirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
               </ul>
             )}
-            <a className="text-link" href={`${WEBSITE_URL}/community`}>No Studio yet? Install it</a>
+            <a className="text-link" href={`${WEBSITE_URL}/start`}>No Studio yet? Start your trial</a>
           </div>
 
           <div className="side-card">

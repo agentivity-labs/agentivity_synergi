@@ -58,11 +58,10 @@ export default async function TemplatesPage() {
         <div className="store-cta">
           <div>
             <h2 id="cta-title">No Studio yet? Start today.</h2>
-            <p>Try it in the cloud, or install the Community edition on your own server. <span className="trial-note">{TRIAL_NOTE}</span></p>
+            <p>Try it in the cloud. <span className="trial-note">{TRIAL_NOTE}</span></p>
           </div>
           <div className="store-cta-actions">
             <a className="btn btn--yellow" href={`${WEBSITE_URL}/start`}>Build your first team</a>
-            <a className="btn btn--ghost" href={`${WEBSITE_URL}/community`}>Install Community</a>
             <a className="btn btn--ghost" href={`${WEBSITE_URL}/pricing`}>See the editions</a>
           </div>
         </div>
