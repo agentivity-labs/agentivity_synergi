@@ -17,7 +17,18 @@ export const metadata: Metadata = {
   description: 'The AI marketplace. AI apps, agents, teams and automations, ready-made. Use one for your job today, or make it yours and launch it.',
   openGraph: { siteName: 'Synergi by Agentivity', type: 'website', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },
-  icons: { icon: '/favicon.svg' },
+  // Synergi's own mark: the SVG where it is read, the ICO and PNGs elsewhere, a tile for phones' home screens.
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 }
 
 // The counts of the two sections, for the store bar; a section the marketplace could not give is shown without one.

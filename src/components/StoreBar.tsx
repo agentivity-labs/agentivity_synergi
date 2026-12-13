@@ -20,7 +20,10 @@ export default function StoreBar({ counts }: Props) {
   return (
     <div className="store-bar">
       <div className="wrap wrap--wide store-bar-in">
-        <Link href="/" className="store-name">Synergi <span>AI marketplace</span></Link>
+        <Link href="/" className="store-name">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small local SVG */}
+          <img src="/synergi-wordmark-dark.svg" alt="Synergi" width={70} height={24} /> <span>AI marketplace</span>
+        </Link>
         <nav className="store-links" aria-label="Synergi">
           {links.map((link) => (
             <Link key={link.href} href={link.href} aria-current={path.startsWith(link.href) ? 'page' : undefined}>

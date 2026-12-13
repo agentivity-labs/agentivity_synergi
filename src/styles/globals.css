@@ -108,6 +108,7 @@ em { font-style: italic; }
 .sh-brand { display: flex; align-items: center; gap: 14px; flex: none; }
 .sh-brand img { height: 30px; width: auto; display: block; }
 .sh-product { padding-left: 14px; border-left: 1.5px solid var(--line-2); font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1; color: var(--ink); }
+.sh-product img { display: block; height: 28px; width: auto; }
 .sh-links { display: flex; align-items: center; gap: 24px; font-size: 15.5px; font-weight: 500; color: var(--ink-2); }
 .sh-links a { white-space: nowrap; transition: color .15s ease; }
 .sh-links a:hover { color: var(--ink); }
@@ -206,10 +207,11 @@ a.sm-sol:hover { color: var(--ink); text-decoration: underline; text-underline-o
 /* ---------- store bar: Synergi's two sections, under the website's header, always in sight ---------- */
 .store-bar { position: sticky; top: 78px; z-index: 70; background: #0A0A0A; color: #fff; }
 .store-bar-in { display: flex; align-items: center; gap: 24px; min-height: 52px; }
-.store-name { font-family: var(--serif); font-size: 24px; color: #fff; line-height: 1; white-space: nowrap; }
+.store-name { flex: none; display: inline-flex; align-items: center; font-family: var(--serif); font-size: 24px; color: #fff; line-height: 1; white-space: nowrap; }
+.store-name img { display: block; height: 24px; width: auto; }
 .store-name span { margin-left: 6px; font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); vertical-align: 3px; }
 .store-links { display: flex; align-self: stretch; gap: 4px; }
-.store-links a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .7); transition: color .15s ease; }
+.store-links a { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; white-space: nowrap; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .7); transition: color .15s ease; }
 .store-links a:hover, .store-links a[aria-current="page"] { color: #fff; }
 .store-links a[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--yellow); }
 .store-count { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-size: 12px; font-weight: 700; text-align: center; }

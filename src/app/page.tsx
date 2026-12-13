@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
 import { getAgentNames, getTemplates } from '@/data/registry'
 import { getApps } from '@/data/apps'
 import AppPromo from '@/components/AppPromo'
@@ -11,6 +12,16 @@ import { START_URL, TRIAL_NOTE, WEBSITE_URL } from '@/lib/site'
 import type { RootKind } from '@/data/types'
 
 export const revalidate = 60
+
+// The home is shared with Synergi's own card. Its title and description are the site's.
+const SHARE_TITLE = 'Synergi by Agentivity: the AI marketplace'
+const SHARE_DESCRIPTION = 'The AI marketplace. AI apps, agents, teams and automations, ready-made. Use one for your job today, or make it yours and launch it.'
+const SHARE_CARD = { url: '/synergi-social-card-1200x630.png', width: 1200, height: 630, alt: 'Synergi by Agentivity. The AI marketplace: AI apps, agents, teams and automations, ready-made.' }
+
+export const metadata: Metadata = {
+  openGraph: { siteName: 'Synergi by Agentivity', type: 'website', locale: 'en_US', url: '/', title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_CARD] },
+  twitter: { card: 'summary_large_image', title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_CARD.url] },
+}
 
 const PUBLISH_URL = `${WEBSITE_URL}/docs/guides/share-a-template/`
 

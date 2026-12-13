@@ -83,7 +83,10 @@ export default function SiteHeader() {
             {/* eslint-disable-next-line @next/next/no-img-element -- a small local SVG */}
             <img src="/agentivity-wordmark-navy.svg" alt="Agentivity" width={108} height={30} />
           </a>
-          <Link href="/" className="sh-product">Synergi</Link>
+          <Link href="/" className="sh-product">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small local SVG */}
+            <img src="/synergi-wordmark-light.svg" alt="Synergi" width={81} height={28} />
+          </Link>
         </div>
 
         <nav className="sh-links" aria-label="Main navigation">
