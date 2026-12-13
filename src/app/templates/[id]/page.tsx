@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getTemplate, getTemplates } from '@/data/registry'
 import { getAppsBuiltOn } from '@/data/apps'
+import { appHref } from '@/lib/apps'
 import TemplateCover from '@/components/TemplateCover'
 import TemplateGraph from '@/components/TemplateGraph'
 import { SITE_URL, WEBSITE_URL } from '@/lib/site'
@@ -155,7 +156,7 @@ export default async function TemplatePage({ params }: Props) {
               <h2 className="side-title">{builtOn.length === 1 ? 'A VibeApp built on it' : 'VibeApps built on it'}</h2>
               <ul className="side-list">
                 {builtOn.map((app) => (
-                  <li key={app.id}><Link className="text-link" href={`/vibeapps/${app.id}`}>{app.name}</Link>{app.tagline ? ` · ${app.tagline}` : ''}</li>
+                  <li key={app.id}><Link className="text-link" href={appHref(app)}>{app.name}</Link>{app.tagline ? ` · ${app.tagline}` : ''}</li>
                 ))}
               </ul>
             </div>

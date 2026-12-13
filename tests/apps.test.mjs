@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { APP_FIXTURES } from '../src/data/app-fixtures.ts'
-import { appLine, aspectOf, isOwnSite, mainPromo, sdkLabel, shareLinks, shareUrl } from '../src/lib/apps.ts'
+import { appHref, appLine, aspectOf, isOwnSite, mainPromo, sdkLabel, shareLinks, shareUrl } from '../src/lib/apps.ts'
 
 test('fixtures have the shape of the marketplace API for Apps', () => {
   assert.ok(APP_FIXTURES.length >= 2)
@@ -43,4 +43,10 @@ test("an App is shared by its page on agentivity.io, by its sheet when its page 
   assert.equal(shareUrl('https://www.agentivity.io/apps/momentum/', sheet), 'https://www.agentivity.io/apps/momentum/')
   assert.equal(shareUrl('https://ledger.example.net', sheet), sheet)
   assert.equal(shareUrl(null, sheet), sheet)
+})
+
+test("a VibeApp leads to its page on agentivity.io, to its sheet here when it has no page or one on its author's site", () => {
+  assert.equal(appHref({ id: 'momentum', links: { page: 'https://www.agentivity.io/apps/momentum/' } }), 'https://www.agentivity.io/apps/momentum/')
+  assert.equal(appHref({ id: 'ledger', links: { page: 'https://ledger.example.net' } }), '/vibeapps/ledger')
+  assert.equal(appHref({ id: 'ledger', links: { page: null } }), '/vibeapps/ledger')
 })
