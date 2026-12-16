@@ -13,9 +13,9 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Synergi by Agentivity: the AI marketplace', template: '%s | Synergi by Agentivity' },
+  title: { default: 'Synergi, the AI marketplace', template: '%s | Synergi' },
   description: 'The AI marketplace. AI apps, agents, teams and automations, ready-made. Use one for your job today, or make it yours and launch it.',
-  openGraph: { siteName: 'Synergi by Agentivity', type: 'website', locale: 'en_US' },
+  openGraph: { siteName: 'Synergi', type: 'website', locale: 'en_US' },
   twitter: { card: 'summary_large_image' },
   // Bing Webmaster Tools: proves the site is ours.
   verification: { other: { 'msvalidate.01': '9F8E1C8938D350EC37F9715A31993A8B' } },

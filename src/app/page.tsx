@@ -14,13 +14,13 @@ import type { RootKind } from '@/data/types'
 export const revalidate = 60
 
 // The home is shared with Synergi's own card. Its title and description are the site's.
-const SHARE_TITLE = 'Synergi by Agentivity: the AI marketplace'
+const SHARE_TITLE = 'Synergi, the AI marketplace'
 const SHARE_DESCRIPTION = 'The AI marketplace. AI apps, agents, teams and automations, ready-made. Use one for your job today, or make it yours and launch it.'
-const SHARE_CARD = { url: '/synergi-social-card-1200x630.png', width: 1200, height: 630, alt: 'Synergi by Agentivity. The AI marketplace: AI apps, agents, teams and automations, ready-made.' }
+const SHARE_CARD = { url: '/synergi-social-card-1200x630.png', width: 1200, height: 630, alt: 'Synergi. The AI marketplace: AI apps, agents, teams and automations, ready-made.' }
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  openGraph: { siteName: 'Synergi by Agentivity', type: 'website', locale: 'en_US', url: '/', title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_CARD] },
+  openGraph: { siteName: 'Synergi', type: 'website', locale: 'en_US', url: '/', title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_CARD] },
   twitter: { card: 'summary_large_image', title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [SHARE_CARD.url] },
 }
 
@@ -84,16 +84,17 @@ export default async function HomePage() {
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'Synergi by Agentivity',
+      name: 'Synergi',
+      alternateName: 'Synergi, the AI marketplace',
       url: `${SITE_URL}/`,
       description: SHARE_DESCRIPTION,
-      publisher: { '@type': 'Organization', name: 'Synergi by Agentivity', url: `${SITE_URL}/`, logo: `${SITE_URL}/synergi-icon-dark-512.png`, parentOrganization: { '@type': 'Organization', name: 'Agentivity', url: WEBSITE_URL } },
+      publisher: { '@type': 'Organization', name: 'Synergi', url: `${SITE_URL}/`, logo: `${SITE_URL}/synergi-icon-dark-512.png`, parentOrganization: { '@type': 'Organization', name: 'Agentivity', url: WEBSITE_URL } },
       potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: 'On Synergi by Agentivity',
+      name: 'On Synergi',
       itemListElement: [
         ...apps.map((app) => ({ url: `${SITE_URL}/vibeapps/${app.id}`, name: app.name })),
         ...templates.map((template) => ({ url: `${SITE_URL}/templates/${template.id}`, name: template.name })),

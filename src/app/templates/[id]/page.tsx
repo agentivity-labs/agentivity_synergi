@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The Open Graph picture is the cover itself, served by the marketplace. Fixture covers are inline pictures: not shareable.
   const image = template.cover && template.cover.imageUrl.startsWith('http') ? [{ url: template.cover.imageUrl, alt: template.cover.alt ?? template.name }] : undefined
   return {
-    title: text?.meta.title ? { absolute: text.meta.title } : `${template.name} — ${kindLabel(template.root.kind)} template`,
+    title: text?.meta.title ? text.meta.title : `${template.name} — ${kindLabel(template.root.kind)} template`,
     description,
     keywords: template.tags,
     alternates: { canonical: `/templates/${template.id}` },

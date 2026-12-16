@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cover = app.media.cover && app.media.cover.imageUrl.startsWith('http') ? app.media.cover : null
   const promo = mainPromo(app.media.promo)
   return {
-    title: text?.meta.title ? { absolute: text.meta.title } : `${app.name}: an AI app`,
+    title: text?.meta.title ? text.meta.title : `${app.name}: an AI app`,
     description,
     keywords: app.tags,
     alternates: { canonical: `/vibeapps/${app.id}` },
