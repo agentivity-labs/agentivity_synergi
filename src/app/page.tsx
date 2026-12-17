@@ -181,8 +181,11 @@ export default async function HomePage() {
                 // A Solutions card says what is inside: the Solutions themselves and some of their agents.
                 const solutions = line.type === 'solutions' ? templates.filter((t) => inJob(t, job)) : []
                 const agents = [...new Set(solutions.flatMap((t) => agentsOf[t.id] ?? []))].filter((name) => !solutions.some((t) => t.name === name))
+                // An AI apps card that holds a single app opens that app's page, as its card does on the AI apps page.
+                const appsInJob = line.type === 'vibeapps' ? apps.filter((a) => inJob(a, job)) : []
+                const href = appsInJob.length === 1 ? appHref(appsInJob[0]) : `/search?type=${line.type}&job=${job.slug}`
                 return (
-                  <Link key={job.slug} href={`/search?type=${line.type}&job=${job.slug}`} className={`mk-job${solutions.length ? ' mk-job--solutions' : ''}`}>
+                  <Link key={job.slug} href={href} className={`mk-job${solutions.length ? ' mk-job--solutions' : ''}`}>
                     <span className="mk-job-pic">{picture && <img src={picture} alt="" loading="lazy" />}</span>
                     <span className="mk-job-body">
                       <span className="mk-job-text">
