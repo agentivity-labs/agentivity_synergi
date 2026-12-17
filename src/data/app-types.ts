@@ -39,6 +39,22 @@ export interface AppPromo {
   gif: { url: string; bytes: number } | null
 }
 
+/** A member of an App's team, as the Studio sent it from the workspace and Ops approved it: only the agents with a portrait. */
+export interface AppTeamMember {
+  name: string
+  role: string | null
+  imageUrl: string | null
+}
+
+/** The team of AI agents behind an App. `count` is every agent of it (nested teams included), so it can be above
+ *  `members.length`; `noun` is what they are called ("agents" by default, "coaches"…); `lead` names the member who leads it. */
+export interface AppTeam {
+  count: number
+  noun: string
+  lead: string | null
+  members: AppTeamMember[]
+}
+
 export interface AppSummary {
   id: string
   version: string
@@ -56,6 +72,8 @@ export interface AppSummary {
   cover: AppPicture | null
   /** The promo a card plays when the pointer is on it. */
   preview: AppPromo | null
+  /** The team of AI agents that runs it; null for an App sent without its team. */
+  team: AppTeam | null
   publishedAt: string
   updatedAt: string
 }

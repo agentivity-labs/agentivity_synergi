@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { APP_FIXTURES } from '../src/data/app-fixtures.ts'
-import { appHref, appLine, aspectOf, isOwnSite, mainPromo, sdkLabel, shareLinks, shareUrl } from '../src/lib/apps.ts'
+import { appHref, appLine, aspectOf, isOwnSite, mainPromo, sdkLabel, shareLinks, shareUrl, teamFaces, teamLabel } from '../src/lib/apps.ts'
 
 test('fixtures have the shape of the marketplace API for Apps', () => {
   assert.ok(APP_FIXTURES.length >= 2)
@@ -49,4 +49,21 @@ test('a VibeApp leads to its page whenever it has one, to its sheet here otherwi
   assert.equal(appHref({ id: 'momentum', links: { page: 'https://www.agentivity.io/apps/momentum/' } }), 'https://www.agentivity.io/apps/momentum/')
   assert.equal(appHref({ id: 'ledger', links: { page: 'https://ledger.example.net' } }), 'https://ledger.example.net')
   assert.equal(appHref({ id: 'ledger', links: { page: null } }), '/vibeapps/ledger')
+})
+
+test('a team chip says how many agents, in the noun the publisher chose', () => {
+  assert.equal(teamLabel({ count: 13, noun: 'agents' }), '13 AI agents')
+  assert.equal(teamLabel({ count: 5, noun: 'coaches' }), '5 AI coaches')
+  assert.equal(teamLabel({ count: 1, noun: 'agents' }), '1 AI agent')
+  assert.equal(teamLabel({ count: 3, noun: '' }), '3 AI agents')
+})
+
+test('a card shows the lead first, at most five portraits, and counts every other agent in the +N', () => {
+  const team = APP_FIXTURES[0].team
+  const { shown, more } = teamFaces(team)
+  assert.equal(shown[0].name, 'Head Coach')
+  assert.equal(shown.length, 3) // the member without a portrait is not shown
+  assert.equal(more, 4) // count 7, 3 shown
+  const big = { count: 13, noun: 'agents', lead: null, members: Array.from({ length: 9 }, (_, i) => ({ name: `A${i}`, role: null, imageUrl: 'x' })) }
+  assert.deepEqual([teamFaces(big).shown.length, teamFaces(big).more], [5, 8])
 })

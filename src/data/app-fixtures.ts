@@ -13,6 +13,10 @@ function picture(width: number, height: number, fill: string, alt: string): AppP
   return { imageUrl: 'data:image/svg+xml;utf8,' + encodeURIComponent(svg), alt, width, height }
 }
 
+/** A round portrait that needs no network. */
+const face = (fill: string): string =>
+  'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${fill}"/><circle cx="32" cy="26" r="12" fill="#FFE2C4"/><rect x="14" y="42" width="36" height="22" rx="11" fill="#FFE2C4"/></svg>`)
+
 const shot = (index: number) => picture(780, 1688, index % 2 ? '#1F2F4D' : '#152844', `Screen ${index + 1} of the app`)
 
 export const APP_FIXTURES: AppDetail[] = [
@@ -39,6 +43,17 @@ export const APP_FIXTURES: AppDetail[] = [
       screenshots: [0, 1, 2].map(shot),
     },
     template: { id: 'support-desk', name: 'Support Desk', tagline: 'Answers customers, hands the hard cases to a person.', coverUrl: null },
+    team: {
+      count: 7,
+      noun: 'coaches',
+      lead: 'Head Coach',
+      members: [
+        { name: 'Training Coach', role: 'Picks the exercises', imageUrl: face('#2F6BF0') },
+        { name: 'Head Coach', role: 'Talks with you', imageUrl: face('#E5263F') },
+        { name: 'Food Coach', role: 'Plans the meals', imageUrl: face('#A56BE0') },
+        { name: 'Safety Coach', role: 'Checks for risks', imageUrl: null },
+      ],
+    },
   },
   {
     id: 'example-ledger',
@@ -76,5 +91,6 @@ export const APP_FIXTURES: AppDetail[] = [
       screenshots: [],
     },
     template: null,
+    team: null,
   },
 ]

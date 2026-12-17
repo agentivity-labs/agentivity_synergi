@@ -1,5 +1,5 @@
 // The words and addresses of the Apps' pages. Pure: tested alone.
-import type { AppPromo, AppRatio, AppSdk, AppSummary } from '../data/app-types'
+import type { AppPromo, AppRatio, AppSdk, AppSummary, AppTeam, AppTeamMember } from '../data/app-types'
 
 const SDK_LABEL: Record<AppSdk, string> = { react: 'React SDK', flutter: 'Flutter SDK', other: 'Agentivity API' }
 
@@ -35,3 +35,18 @@ export const shareUrl = (pageUrl: string | null, sheetUrl: string): string => (!
 
 /** Where a VibeApp leads from a card or a list: its page whenever it has one (ours or its author's), its sheet here otherwise. */
 export const appHref = (app: { id: string; links: { page: string | null } }): string => app.links.page ?? `/vibeapps/${app.id}`
+
+/** The chip of a team on a card: "13 AI agents", "5 AI coaches", "1 AI agent". */
+export function teamLabel(team: Pick<AppTeam, 'count' | 'noun'>): string {
+  const noun = team.noun?.trim() || 'agents'
+  return `${team.count} AI ${team.count === 1 ? noun.replace(/s$/, '') : noun}`
+}
+
+/** The portraits a card shows (the lead first, at most `max`), and how many agents are left for the "+N". */
+export function teamFaces(team: AppTeam, max = 5): { shown: AppTeamMember[]; more: number } {
+  const withPortrait = team.members.filter((m) => m.imageUrl)
+  const lead = withPortrait.find((m) => m.name === team.lead)
+  const ordered = lead ? [lead, ...withPortrait.filter((m) => m !== lead)] : withPortrait
+  const shown = ordered.slice(0, max)
+  return { shown, more: Math.max(0, team.count - shown.length) }
+}

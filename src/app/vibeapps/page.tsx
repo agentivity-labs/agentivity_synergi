@@ -7,11 +7,12 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'AI apps built with Agentivity',
-  description: 'Set the goal. The VibeApp handles the rest. Apps built with Agentivity, each with its code, its page and the Template it is built on.',
+  description: 'Apps run by a team of AI agents. Set the goal. The VibeApp handles the rest. Each app comes with its code, its page and the Template it is built on.',
   alternates: { canonical: '/vibeapps' },
 }
 
-// The VibeApps' shelf: the founder's VibeApp line, then each app's promo card, newest first.
+// The VibeApps' shelf: what a VibeApp is (an app run by a team of AI agents, with the founder's VibeApp line), then each app's
+// promo card, newest first.
 export default async function VibeAppsPage() {
   const apps = await getApps()
 
@@ -19,10 +20,10 @@ export default async function VibeAppsPage() {
     <>
       <section className="wrap wrap--wide store-intro">
         <div className="store-intro-text">
-          <h1>Set the goal. <span>The VibeApp handles the rest.</span></h1>
+          <h1>Apps run by a team of AI agents. <span>Not just screens.</span></h1>
           <p>
-            Apps built with Agentivity, each with its code and its page. When one is built on a Template, you can import the same agents
-            and make the app yours.
+            Set the goal. The VibeApp handles the rest: behind each app, AI agents ask, read, check and do the work. Each app comes with
+            its code and its page. When one is built on a Template, you can import the same agents and make the app yours.
           </p>
         </div>
         <div className="store-intro-links">
