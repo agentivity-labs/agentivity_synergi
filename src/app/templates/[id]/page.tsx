@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getTemplate, getTemplates } from '@/data/registry'
 import { getApps, getAppsBuiltOn } from '@/data/apps'
-import AppsIcon from '@/components/AppsIcon'
+import WarnIcon from '@/components/WarnIcon'
 import { appHref } from '@/lib/apps'
 import TemplateCover from '@/components/TemplateCover'
 import TemplateGraph from '@/components/TemplateGraph'
@@ -95,13 +95,16 @@ export default async function TemplatePage({ params }: Props) {
       </header>
 
       {madeFor && (
-        <div className="made-for" role="note">
-          <span className="made-for-ic"><AppsIcon /></span>
-          <p>
-            <strong>Works only with the {madeFor.app} app.</strong> It reads data the app gives it (who it works for, what it works on).
-            Imported alone, it runs on demo values: enough to see how it is built, not to use it. To use it, run the app.{' '}
-            <Link className="text-link" href={madeForHref}>See the {madeFor.app} app</Link>
-          </p>
+        <div className="made-for" role="alert">
+          <span className="made-for-ic"><WarnIcon /></span>
+          <div>
+            <p className="made-for-title">Works only with the {madeFor.app} app</p>
+            <p>
+              It reads data the app gives it (who it works for, what it works on). Imported alone, it runs on demo values: enough
+              to see how it is built, not to use it. To use it, run the app.
+            </p>
+            <Link className="made-for-link" href={madeForHref}>See the {madeFor.app} app →</Link>
+          </div>
         </div>
       )}
 
@@ -163,7 +166,7 @@ export default async function TemplatePage({ params }: Props) {
 
         <aside className="detail-side" aria-label="Download and details">
           <div className="side-card side-card--navy">
-            {madeFor && <p className="side-warn"><AppsIcon />Works only with the {madeFor.app} app.</p>}
+            {madeFor && <p className="side-warn"><WarnIcon />Works only with the {madeFor.app} app.</p>}
             {template.fileUrl ? (
               <a className="btn btn--yellow btn--block" href={template.fileUrl} download={`${template.id}.template.json`}>
                 Download

@@ -17,6 +17,8 @@
   --line-2: #D5DAE5;
   --mist: #F1F3F8;
   --yellow: #FFC83D;
+  /* Warnings only (a Template that works only with its app): apart from the brand's yellow. */
+  --warn: #FF7A1A;
   --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --sans: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --wrap: 1240px;
@@ -686,10 +688,12 @@ main .shot-media, main .app-tile { background: #1D1D1D; }
 .item-text .prose strong { color: var(--ink); font-weight: 650; }
 
 /* A Template made for an app (madeFor): it works only with that app. Badge on its card, a note on its page. */
-.made-for-badge { position: absolute; z-index: 1; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: var(--yellow); color: #17171A; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
-.made-for { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 22px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 200, 61, .1); border: 1.5px solid var(--yellow); color: inherit; font-size: 15px; line-height: 1.55; }
+.made-for-badge { position: absolute; z-index: 1; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: var(--warn); color: #17171A; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 4px 12px rgba(0, 0, 0, .35); }
+.made-for { display: flex; gap: 18px; align-items: flex-start; margin: 0 0 26px; padding: 22px 24px; border-radius: 16px; background: var(--warn); color: #17171A; font-size: 16px; line-height: 1.55; box-shadow: 0 14px 40px rgba(255, 122, 26, .28); }
 .made-for p { margin: 0; }
-.made-for strong { color: var(--yellow); }
-.made-for-ic { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--yellow); color: #17171A; }
-.made-for-ic svg { width: 18px; height: 18px; }
-.side-warn { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 4px 10px; border-radius: 999px; background: var(--yellow); color: #17171A; font-size: 13px; font-weight: 700; }
+.made-for-title { margin-bottom: 6px !important; font-size: 21px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+.made-for-link { display: inline-block; margin-top: 12px; padding: 9px 16px; border-radius: 999px; background: #17171A; color: #fff; font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.made-for-link:hover { background: #000; }
+.made-for-ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #17171A; color: var(--warn); }
+.made-for-ic svg { width: 26px; height: 26px; }
+.side-warn { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--warn); color: #17171A; font-size: 13.5px; font-weight: 800; }
