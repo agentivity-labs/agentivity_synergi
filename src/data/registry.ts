@@ -45,9 +45,10 @@ async function fetchAllTemplates(): Promise<CatalogueTemplate[]> {
   return templates
 }
 
-/** Every published Template, sorted by name (the API order). */
-export function getTemplates(): Promise<CatalogueTemplate[]> {
-  return USE_FIXTURES ? Promise.resolve(FIXTURES) : fetchAllTemplates()
+/** Every published Template, sorted by name (the API order), those made for an app last: they work only with it. */
+export async function getTemplates(): Promise<CatalogueTemplate[]> {
+  const templates = USE_FIXTURES ? FIXTURES : await fetchAllTemplates()
+  return [...templates.filter((t) => !t.madeFor), ...templates.filter((t) => t.madeFor)]
 }
 
 /** One Template with its content list, or undefined when the id is unknown. */

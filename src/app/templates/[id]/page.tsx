@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getTemplate, getTemplates } from '@/data/registry'
-import { getAppsBuiltOn } from '@/data/apps'
+import { getApps, getAppsBuiltOn } from '@/data/apps'
+import AppsIcon from '@/components/AppsIcon'
 import { appHref } from '@/lib/apps'
 import TemplateCover from '@/components/TemplateCover'
 import TemplateGraph from '@/components/TemplateGraph'
@@ -57,6 +58,10 @@ export default async function TemplatePage({ params }: Props) {
   const text = await getItemText('template', template.id)
   // The VibeApps built on it: a link to each (a VibeApp is not a Template; its page is under /vibeapps). None when the list cannot be read.
   const builtOn = await getAppsBuiltOn(template.id).catch(() => [])
+  // Made for an app: it works only with that app, so the page says so before anything else, and links to the app.
+  const madeFor = template.madeFor ?? null
+  const madeForApp = madeFor ? (await getApps().catch(() => [])).find((app) => app.name === madeFor.app) : undefined
+  const madeForHref = madeForApp ? appHref(madeForApp) : '/vibeapps'
   const { author } = template
   const structuredData = {
     '@context': 'https://schema.org',
@@ -88,6 +93,17 @@ export default async function TemplatePage({ params }: Props) {
         {/* Without a tagline the description speaks for itself, further down. */}
         {template.tagline && <p className="detail-lead">{template.tagline}</p>}
       </header>
+
+      {madeFor && (
+        <div className="made-for" role="note">
+          <span className="made-for-ic"><AppsIcon /></span>
+          <p>
+            <strong>Works only with the {madeFor.app} app.</strong> It reads data the app gives it (who it works for, what it works on).
+            Imported alone, it runs on demo values: enough to see how it is built, not to use it. To use it, run the app.{' '}
+            <Link className="text-link" href={madeForHref}>See the {madeFor.app} app</Link>
+          </p>
+        </div>
+      )}
 
       <div className="detail-layout">
         <div className="detail-main">
@@ -147,6 +163,7 @@ export default async function TemplatePage({ params }: Props) {
 
         <aside className="detail-side" aria-label="Download and details">
           <div className="side-card side-card--navy">
+            {madeFor && <p className="side-warn"><AppsIcon />Works only with the {madeFor.app} app.</p>}
             {template.fileUrl ? (
               <a className="btn btn--yellow btn--block" href={template.fileUrl} download={`${template.id}.template.json`}>
                 Download
@@ -158,7 +175,7 @@ export default async function TemplatePage({ params }: Props) {
             <p className="side-meta">One file · {formatBytes(template.sizeBytes)}</p>
           </div>
 
-          {builtOn.length > 0 && (
+          {builtOn.length > 0 && !madeFor && (
             <div className="side-card">
               <h2 className="side-title">{builtOn.length === 1 ? 'An AI app built on it' : 'AI apps built on it'}</h2>
               <ul className="side-list">

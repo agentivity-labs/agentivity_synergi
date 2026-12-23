@@ -46,6 +46,9 @@ export interface TemplateSummary {
   counts: TemplateCounts
   requires: TemplateRequires
   sizeBytes: number
+  /** The app it was made for, when it works only inside that app (it reads data the app gives it); null otherwise. Missing
+   *  from fixtures and from the API before 2026-12-23. */
+  madeFor?: { app: string } | null
   createdAt: string
   updatedAt: string
 }

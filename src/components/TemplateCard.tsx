@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import type { CatalogueTemplate } from '@/data/types'
 import TemplateCover from '@/components/TemplateCover'
-import { cardSummary, describeCounts, kindLabel } from '@/lib/templates'
+import { cardSummary, describeCounts, kindLabel, madeForTip } from '@/lib/templates'
+import AppsIcon from '@/components/AppsIcon'
 
 interface Props {
   template: CatalogueTemplate
@@ -19,7 +20,10 @@ export default function TemplateCard({ template, agents = [], priority = false }
   const rest = describeCounts(template.counts).split(' · ').filter((part) => part && part !== own && !(named.length > 0 && / agents?$/.test(part)))
   return (
     <Link href={`/templates/${template.id}`} className="mk-job mk-job--solutions">
-      <span className="mk-job-pic"><TemplateCover template={template} priority={priority} /></span>
+      <span className="mk-job-pic">
+        <TemplateCover template={template} priority={priority} />
+        {template.madeFor && <span className="made-for-badge" title={madeForTip(template.madeFor.app)}><AppsIcon />For VibeApps</span>}
+      </span>
       <span className="mk-job-body">
         <span className="mk-job-text">
           <strong>{template.name}</strong>

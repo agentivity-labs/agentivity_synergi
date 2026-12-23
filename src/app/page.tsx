@@ -69,7 +69,8 @@ export default async function HomePage() {
   ].filter((line) => line.jobs.length > 0)
 
   // The hero's collage: the apps first, then the Solutions, as many as there are places.
-  const collage = [...apps.map((a) => a.cover?.imageUrl), ...templates.map((t) => t.cover?.imageUrl)]
+  // A Solution made for an app (it works only with it) is never put forward here.
+  const collage = [...apps.map((a) => a.cover?.imageUrl), ...templates.filter((t) => !t.madeFor).map((t) => t.cover?.imageUrl)]
     .filter((url): url is string => Boolean(url))
     .slice(0, 6)
   const shelves: { href: string; label: string; count: number; art: ShelfArtKind }[] = [

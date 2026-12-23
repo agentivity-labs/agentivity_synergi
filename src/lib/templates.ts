@@ -122,3 +122,7 @@ export function paragraphs(text: string): string[] {
 export function contentIndent(item: Pick<TemplateContentItem, 'depth'>): number {
   return Math.max(0, Math.min(item.depth, 4))
 }
+
+/** The tooltip of the badge of a Template made for an app. */
+export const madeForTip = (app: string): string =>
+  `Made for the ${app} app: it works only with it. Imported alone, it runs on demo values.`
